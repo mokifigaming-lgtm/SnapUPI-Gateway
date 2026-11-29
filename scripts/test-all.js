@@ -40,6 +40,7 @@ const testFiles = [
   'apps/android-observer-app/__tests__/android-observer.test.js',
   'apps/control-center/src/__tests__/control-center.test.js',
   'scripts/control-center-port.test.js',
+  'scripts/chardikala-sandbox.test.js',
   'apps/payment-api/src/__tests__/payment-api.test.js',
   'apps/payment-api/src/__tests__/phase1-observed-success.test.js',
   'apps/payment-api/src/__tests__/statement-import.test.js',

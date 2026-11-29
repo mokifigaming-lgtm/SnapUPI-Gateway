@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
+import { handleChardikalaSandbox } from './chardikala-sandbox.js';
 
 // A deliberately isolated storefront integration sandbox. No UPI/banking integration,
 // customer data, order creation, settlement verification, or persistent payment state.
@@ -27,6 +28,9 @@ const server = http.createServer(async (req,res) => {
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
   const url = new URL(req.url ?? '/', 'http://localhost');
+  if (url.pathname.startsWith('/sandbox/api/')) {
+    return handleChardikalaSandbox(req, res, url, json);
+  }
   if (req.method === 'GET' && url.pathname === '/health') return json(res,200,{status:'UP',service:'snapupi-simulator',mode:'simulation',livePayments:false});
   if (req.method === 'GET' && url.pathname === '/') {
     res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'});
